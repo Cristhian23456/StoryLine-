@@ -88,6 +88,25 @@ def leer_catalogos(diccionario):
     return catalogos
 
 
+def leer_variables_web(diccionario):
+    """Devuelve {columna: {grupo, etiqueta}} de las preguntas sí/no sobre la web, según el diccionario.
+
+    La etiqueta es la opción del Form: "Accesibilidad [Alto contraste]" da "Alto contraste"
+    e "Idioma [¿Publica en inglés?]" da "Inglés".
+    """
+    variables = {}
+    for columna, info in diccionario.items():
+        grupo = re.match(r"(?:0[89]|1[0-3]) Web: (.+)", info["Grupo"])
+        if not grupo or info["Tipo"] != "Verdadero/Falso":
+            continue
+        opcion = re.search(r"\[(?:¿Publica en )?(.+?)\??\]", info["Descripción"])
+        if not opcion:
+            raise SystemExit(f"El diccionario no trae la etiqueta de {columna}")
+        texto = opcion[1]
+        variables[columna] = {"grupo": normalizar(grupo[1]), "etiqueta": texto[0].upper() + texto[1:]}
+    return variables
+
+
 def ciudad_canonica(pais, ciudad, grafias):
     clave = normalizar(ciudad)
     return ALIAS_CIUDAD.get((pais, clave)) or grafias[(pais, clave)]
@@ -233,7 +252,7 @@ def construir(origen):
         "zonas_horarias": {"respuesta_marca_temporal": "America/Guayaquil",
                            "medio_fecha_actualizacion": "UTC", "ia.fecha_consulta": "UTC"},
     }
-    return {"meta": meta, "catalogos": catalogos, "medios": salida}
+    return {"meta": meta, "catalogos": catalogos, "variables_web": leer_variables_web(diccionario), "medios": salida}
 
 
 def pct(parte, total):

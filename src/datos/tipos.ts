@@ -70,6 +70,14 @@ export type CampoCatalogo =
   | 'contexto_temporalidad'
   | 'financiamiento_diversificacion'
 
+export type GrupoWeb =
+  | 'idioma'
+  | 'accesibilidad'
+  | 'interactividad'
+  | 'actualizacion'
+  | 'tendencias'
+  | 'financiamiento'
+
 /** `null` significa "sin plataforma web": no aplica. No lo cuentes como `false`. */
 type VariablesWeb = Record<CampoWeb, boolean | null>
 
@@ -149,5 +157,7 @@ export interface DatosMedios {
   }
   /** Etiqueta legible de cada valor: `catalogos.medio_pais.peru` es "Perú". */
   catalogos: Record<CampoCatalogo, Record<string, string>>
+  /** Grupo y etiqueta de cada variable sí/no: `variables_web.interac_blogs` es "Blogs", de interactividad. */
+  variables_web: Record<CampoWeb, { grupo: GrupoWeb; etiqueta: string }>
   medios: Medio[]
 }

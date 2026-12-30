@@ -167,6 +167,156 @@
    "otro": "Otro"
   }
  },
+ "variables_web": {
+  "idioma_espaniol": {
+   "grupo": "idioma",
+   "etiqueta": "Español"
+  },
+  "idioma_ingles": {
+   "grupo": "idioma",
+   "etiqueta": "Inglés"
+  },
+  "idioma_portugues": {
+   "grupo": "idioma",
+   "etiqueta": "Portugués"
+  },
+  "idioma_otros": {
+   "grupo": "idioma",
+   "etiqueta": "Otros idiomas"
+  },
+  "acceso_busqueda_simple": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Búsqueda simple"
+  },
+  "acceso_busqueda_avanzada": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Búsqueda avanzada"
+  },
+  "acceso_hemeroteca": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Hemeroteca / archivo"
+  },
+  "acceso_mapa_sitio": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Mapa del sitio web"
+  },
+  "acceso_descripcion_fotos": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Descripción de fotografías"
+  },
+  "acceso_opcion_escucha": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Opción de escucha de noticias"
+  },
+  "acceso_tamano_letra": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Ajuste de tamaño de letra"
+  },
+  "acceso_alto_contraste": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Alto contraste"
+  },
+  "acceso_autor_noticia": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Autor de la noticia"
+  },
+  "acceso_enlace_interno": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Enlace interno"
+  },
+  "acceso_enlace_relacionado": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Enlace a noticias / contenidos relacionados"
+  },
+  "acceso_enlace_externo": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Enlace externo"
+  },
+  "acceso_noticias_agencias": {
+   "grupo": "accesibilidad",
+   "etiqueta": "Noticias de agencias"
+  },
+  "interac_cobertura_vivo": {
+   "grupo": "interactividad",
+   "etiqueta": "Cobertura en vivo"
+  },
+  "interac_blogs": {
+   "grupo": "interactividad",
+   "etiqueta": "Blogs"
+  },
+  "interac_foros": {
+   "grupo": "interactividad",
+   "etiqueta": "Foros"
+  },
+  "interac_whatsapp": {
+   "grupo": "interactividad",
+   "etiqueta": "WhatsApp"
+  },
+  "interac_encuestas": {
+   "grupo": "interactividad",
+   "etiqueta": "Encuestas"
+  },
+  "interac_chatbot": {
+   "grupo": "interactividad",
+   "etiqueta": "Chatbot"
+  },
+  "actualizacion_fecha_portal": {
+   "grupo": "actualizacion",
+   "etiqueta": "Fecha de actualización del portal"
+  },
+  "actualizacion_hora_noticia": {
+   "grupo": "actualizacion",
+   "etiqueta": "Hora de actualización en la noticia"
+  },
+  "actualizacion_fecha_noticia": {
+   "grupo": "actualizacion",
+   "etiqueta": "Fecha de actualización en la noticia"
+  },
+  "actualizacion_ultima_hora": {
+   "grupo": "actualizacion",
+   "etiqueta": "Sección de última hora"
+  },
+  "tendencia_inmersivo": {
+   "grupo": "tendencias",
+   "etiqueta": "Periodismo inmersivo"
+  },
+  "tendencia_open_data": {
+   "grupo": "tendencias",
+   "etiqueta": "Periodismo de datos / Open Data"
+  },
+  "tendencia_mojo": {
+   "grupo": "tendencias",
+   "etiqueta": "Periodismo Mojo"
+  },
+  "tendencia_drone": {
+   "grupo": "tendencias",
+   "etiqueta": "Periodismo de drone"
+  },
+  "tendencia_mashup": {
+   "grupo": "tendencias",
+   "etiqueta": "Periodismo mashup"
+  },
+  "tendencia_otros": {
+   "grupo": "tendencias",
+   "etiqueta": "Otras tendencias"
+  },
+  "financiamiento_publicidad": {
+   "grupo": "financiamiento",
+   "etiqueta": "Publicidad"
+  },
+  "financiamiento_patrocinado": {
+   "grupo": "financiamiento",
+   "etiqueta": "Patrocinado"
+  },
+  "financiamiento_suscripcion": {
+   "grupo": "financiamiento",
+   "etiqueta": "Suscripción"
+  },
+  "financiamiento_donativo": {
+   "grupo": "financiamiento",
+   "etiqueta": "Donativo"
+  }
+ },
  "medios": [
   {
    "medio_id": "d7de84d1-1190-4d89-b4ea-2d2d120c2d5d",
