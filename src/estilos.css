@@ -1,4 +1,7 @@
-/* Estilos provisionales. Colores y tipografía se cambian en estas variables. */
+/*
+ * Estilos provisionales. Los valores de estas variables se pueden cambiar en cualquier momento (#3);
+ * los nombres no, porque los usan todos los módulos. Usa siempre la variable, no el color.
+ */
 :root {
   --fondo: #f6f7f9;
   --superficie: #ffffff;
@@ -6,6 +9,12 @@
   --texto-suave: #566070;
   --borde: #d5dae1;
   --acento: #1d5fa8;
+  --sobre-acento: #ffffff;
+  /* Gráficos */
+  --serie-1: #2a78d6;
+  --serie-2: #eb6834;
+  --serie-3: #4a3aa7;
+  --sin-dato: #c3c9d2;
   --espacio: 1rem;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -46,7 +55,7 @@ button {
 }
 
 button[aria-current] {
-  color: #fff;
+  color: var(--sobre-acento);
   background: var(--acento);
   border-color: var(--acento);
 }
