@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+*.log
+.DS_Store
+.idea
+.vscode
+__pycache__/
+
+# Los Excel de origen contienen correos de los tesistas
+*.xlsx
