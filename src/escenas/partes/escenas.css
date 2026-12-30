@@ -1,9 +1,9 @@
 /* Estilos de Sostenibilidad y Auditoría. Los colores comunes salen de src/estilos.css. */
 .esc {
-  --esc-coincide: #2a78d6;
-  --esc-difiere: #eb6834;
-  --esc-no-sabe: #c3c9d2;
-  --esc-invalido: #4a3aa7;
+  --esc-coincide: var(--serie-1);
+  --esc-difiere: var(--serie-2);
+  --esc-no-sabe: var(--sin-dato);
+  --esc-invalido: var(--serie-3);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--espacio) * 1.25);
