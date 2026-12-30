@@ -1,0 +1,128 @@
+/* Estilos provisionales. Colores y tipografía se cambian en estas variables. */
+:root {
+  --fondo: #f6f7f9;
+  --superficie: #ffffff;
+  --texto: #1c2430;
+  --texto-suave: #566070;
+  --borde: #d5dae1;
+  --acento: #1d5fa8;
+  --espacio: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.35rem 0.75rem;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button[aria-current] {
+  color: #fff;
+  background: var(--acento);
+  border-color: var(--acento);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.cabecera {
+  padding: var(--espacio) calc(var(--espacio) * 1.5);
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.aviso {
+  padding: calc(var(--espacio) * 1.5);
+}
+
+.distribucion {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  gap: var(--espacio);
+  align-items: start;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: calc(var(--espacio) * 1.5);
+}
+
+.contenido {
+  display: grid;
+  gap: var(--espacio);
+}
+
+.buscador,
+.storyline,
+.fichas {
+  padding: var(--espacio);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.buscador button {
+  margin-bottom: var(--espacio);
+}
+
+.storyline ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 var(--espacio);
+  padding: 0;
+  list-style: none;
+}
+
+.pendiente {
+  padding: var(--espacio);
+  color: var(--texto-suave);
+  border: 1px dashed var(--borde);
+  border-radius: 6px;
+}
+
+.pendiente code {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  .distribucion {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--espacio);
+  }
+}
