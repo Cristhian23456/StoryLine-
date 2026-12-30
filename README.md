@@ -33,6 +33,7 @@ npm run dev
 | Buscador | `src/buscador/` | Falta búsqueda libre, conteos cruzados, panel y chips |
 | Fichas | `src/fichas/` | Falta la lista paginada y la ficha |
 | Escenas | `src/escenas/`, un archivo por escena | Listas Sostenibilidad y Auditoría; faltan 4 |
+| Gráficos comunes | `src/graficos/` | Barras provisionales; faltan años y cifras destacadas |
 | Diseño visual | `src/estilos.css` | Provisional |
 
 ## Usar los filtros
@@ -53,6 +54,26 @@ alternarFiltro('pais', 'ecuador') // agrega o quita el valor
 - Dentro de una faceta los valores se suman (O). Entre facetas se cruzan (Y).
 - Para agregar una faceta, añade una entrada en `src/estado/facetas.ts`.
 - `busqueda` ya se guarda en la URL como `q`, pero todavía no filtra. Eso se agrega en `src/estado/filtrar.ts`.
+
+## Piezas comunes
+
+Estos nombres se mantienen para que los tres podamos trabajar a la vez. Si necesitas cambiar uno, avisa antes.
+
+- **Datos:** los tipos están en `src/datos/tipos.ts`. `datos.catalogos` tiene las etiquetas de cada valor y `datos.variables_web`, el grupo y la etiqueta de cada variable sí/no de la web.
+- **Gráfico de barras:** `Barras`, en `src/graficos/`, recibe los conteos ya calculados. Su aspecto es provisional (#7); sus propiedades están en `src/graficos/tipos.ts`.
+- **Colores y espacios:** usa las variables de `src/estilos.css`, como `var(--acento)` o `var(--serie-1)`. Sus valores son provisionales (#3).
+- **Escenas:** `src/escenas/partes/SinMedios.tsx` es el aviso para cuando los filtros no dejan medios. `Sostenibilidad.tsx` sirve de ejemplo: el cálculo va en `calculos/`, con pruebas, y la escena solo lo muestra.
+
+```tsx
+const conWeb = medios.filter((m) => m.red_plataforma_web)
+
+<Barras
+  titulo="Interactividad"
+  base={`Base: ${conWeb.length} medios con plataforma web.`}
+  total={conWeb.length}
+  datos={[{ id: 'interac_blogs', etiqueta: 'Blogs', cantidad: conWeb.filter((m) => m.interac_blogs).length }]}
+/>
+```
 
 ## Reglas de los datos
 
