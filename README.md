@@ -4,7 +4,9 @@ Aplicación web para explorar 200 medios digitales de América Latina con un sto
 
 > Los datos son ficticios y se generaron para esta demostración. Los resultados no describen medios reales.
 
-**Estado:** está lista la base. El buscador, las fichas y las escenas están por construir.
+**Estado:** están listas la base y las escenas Sostenibilidad y Auditoría humano vs. IA. El buscador, las fichas y las otras 4 escenas están por construir.
+
+Este proyecto se desarrolló con apoyo de inteligencia artificial.
 
 ## Empezar
 
@@ -30,7 +32,7 @@ npm run dev
 | Estado de filtros y URL | `src/estado/` | Funciona con 3 facetas de ejemplo |
 | Buscador | `src/buscador/` | Falta búsqueda libre, conteos cruzados, panel y chips |
 | Fichas | `src/fichas/` | Falta la lista paginada y la ficha |
-| Escenas | `src/escenas/`, un archivo por escena | Falta el contenido de las 6 |
+| Escenas | `src/escenas/`, un archivo por escena | Listas Sostenibilidad y Auditoría; faltan 4 |
 | Diseño visual | `src/estilos.css` | Provisional |
 
 ## Usar los filtros
