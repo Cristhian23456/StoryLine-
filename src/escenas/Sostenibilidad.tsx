@@ -1,7 +1,7 @@
 import { useStoryline } from '../estado/contexto'
+import { Barras } from '../graficos/Barras'
 import { enumerar, plural, porcentaje, textoPorcentaje } from './calculos/formato'
 import { resumirSostenibilidad, type ResumenSostenibilidad } from './calculos/sostenibilidad'
-import { Barras } from './partes/Barras'
 import { SinMedios } from './partes/SinMedios'
 import './partes/escenas.css'
 

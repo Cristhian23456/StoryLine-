@@ -1,4 +1,5 @@
 import type { CampoWeb, Medio } from '../../datos/tipos'
+import type { Conteo } from '../../graficos/tipos'
 
 export const FUENTES = [
   { campo: 'financiamiento_publicidad', etiqueta: 'Publicidad' },
@@ -6,12 +7,6 @@ export const FUENTES = [
   { campo: 'financiamiento_suscripcion', etiqueta: 'Suscripción' },
   { campo: 'financiamiento_donativo', etiqueta: 'Donativos' },
 ] as const satisfies { campo: CampoWeb; etiqueta: string }[]
-
-export interface Conteo {
-  id: string
-  etiqueta: string
-  cantidad: number
-}
 
 export interface ResumenSostenibilidad {
   /** Medios con plataforma web: el denominador de todos los porcentajes. */
