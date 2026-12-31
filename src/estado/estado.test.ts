@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { DatosMedios } from '../datos/tipos'
 import { FACETAS } from './facetas'
-import { alternarValor, filtrarMedios } from './filtrar'
+import { alternarValor, contarFaceta, filtrarMedios } from './filtrar'
 import { escribirUrl, leerUrl } from './url'
 
 const ruta = new URL('../../public/datos/datos_medios.json', import.meta.url)
@@ -55,6 +55,30 @@ describe('filtrarMedios', () => {
     expect(ninguno).toHaveLength(82)
     expect(ninguno.every((m) => m.red_plataforma_web)).toBe(true)
   })
+})
+
+describe('búsqueda', () => {
+  it('encuentra por país sin importar tildes ni mayúsculas', () => {
+    for (const texto of ['peru', 'PERÚ', '  Perú ']) expect(filtrarMedios(medios, {}, texto)).toHaveLength(14)
+    expect(filtrarMedios(medios, {}, 'costa rica').every((m) => m.medio_pais === 'costa_rica')).toBe(true)
+  })
+
+  it('encuentra un medio por su nombre y se cruza con los filtros', () => {
+    const { medio_nombre, medio_pais, medio_id } = medios[0]
+    const ids = (filtros: Record<string, string[]>) => filtrarMedios(medios, filtros, medio_nombre).map((m) => m.medio_id)
+    expect(ids({ pais: [medio_pais] })).toContain(medio_id)
+    expect(filtrarMedios(medios, { pais: ['peru'] }, 'ecuador zzz')).toEqual([])
+  })
+})
+
+it('contarFaceta ignora los filtros de su propia faceta y aplica los demás', () => {
+  const origen = FACETAS.find((f) => f.id === 'origen')!
+  expect(Object.fromEntries(contarFaceta(medios, origen, { origen: ['nativo_digital'] }))).toEqual({
+    nativo_digital: 96,
+    migrante_digital: 104,
+  })
+  const enPeru = contarFaceta(medios, origen, { pais: ['peru'] })
+  expect([...enPeru.values()].reduce((a, b) => a + b)).toBe(14)
 })
 
 it('alternarValor agrega, quita y elimina la faceta vacía', () => {

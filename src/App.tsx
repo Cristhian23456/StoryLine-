@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { Buscador } from './buscador/Buscador'
 import { cargarDatos } from './datos/cargarDatos'
 import type { DatosMedios } from './datos/tipos'
+import { Apartados } from './escenas/Apartados'
 import { Storyline } from './escenas/Storyline'
 import { ProveedorStoryline } from './estado/ProveedorStoryline'
 import { ListaFichas } from './fichas/ListaFichas'
+import { Resumen } from './resumen/Resumen'
 
 export function App() {
   const [datos, setDatos] = useState<DatosMedios | null>(null)
@@ -22,15 +24,22 @@ export function App() {
 
   return (
     <>
+      <p className="aviso-datos" role="note">
+        <span>
+          <strong>Datos ficticios:</strong> no describen medios reales.
+        </span>
+      </p>
       <header className="cabecera">
         <h1>StoryLine: medios digitales</h1>
-        <p>Datos ficticios, generados para esta demostración.</p>
+        <p>Una vista general, seis apartados y un buscador para explorar medios digitales de América Latina.</p>
       </header>
       {datos ? (
         <ProveedorStoryline datos={datos}>
           <main className="distribucion">
             <Buscador />
             <div className="contenido">
+              <Resumen />
+              <Apartados />
               <Storyline />
               <ListaFichas />
             </div>
@@ -45,6 +54,12 @@ export function App() {
           )}
         </main>
       )}
+      <footer className="pie">
+        <p>
+          <strong>StoryLine</strong> usa datos ficticios, generados para esta demostración.
+        </p>
+        <p>Contornos del mapa: Natural Earth.</p>
+      </footer>
     </>
   )
 }

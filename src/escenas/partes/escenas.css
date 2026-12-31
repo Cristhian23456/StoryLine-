@@ -26,9 +26,10 @@
 }
 
 .esc .esc-hallazgo {
-  padding-left: var(--espacio);
-  font-size: 1.1rem;
-  border-left: 4px solid var(--acento);
+  padding: var(--espacio);
+  font-size: var(--letra-media);
+  background: var(--acento-suave);
+  border-radius: var(--radio-control);
 }
 
 .esc .esc-nota {

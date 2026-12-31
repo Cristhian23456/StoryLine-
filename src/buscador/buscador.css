@@ -1,0 +1,173 @@
+/* Buscador. Colores, letra y espacios salen de src/estilos.css. */
+
+/* A la izquierda, por encima de la franja oscura de la portada, y acompaña al contenido al desplazarse. */
+.buscador {
+  position: sticky;
+  top: calc(var(--alto-aviso) + var(--espacio));
+  z-index: 1;
+  max-height: calc(100vh - var(--alto-aviso) - 2 * var(--espacio));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: var(--espacio-l);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 0.75rem 2rem rgb(6 32 66 / 0.18);
+}
+
+.buscador-campo {
+  position: relative;
+  display: block;
+}
+
+.buscador-campo > span {
+  display: block;
+  margin-bottom: var(--espacio-xs);
+  font-size: var(--letra-chica);
+  color: var(--texto-suave);
+}
+
+.buscador-campo .icono {
+  position: absolute;
+  bottom: 0.6875rem;
+  left: 0.75rem;
+  pointer-events: none;
+}
+
+.buscador-campo input {
+  width: 100%;
+  height: 2.875rem;
+  padding: 0 var(--espacio-s) 0 2.75rem;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio-control);
+}
+
+.buscador-campo input::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+.buscador-total {
+  margin: var(--espacio) 0 0;
+  color: var(--texto-suave);
+}
+
+.buscador-total strong {
+  font-family: var(--fuente-titulos);
+  font-size: var(--letra-subtitulo);
+  line-height: 1;
+  color: var(--texto);
+}
+
+/* Filtros activos */
+.buscador-activos {
+  display: grid;
+  gap: var(--espacio-s);
+  justify-items: start;
+  margin-top: var(--espacio-s);
+}
+
+.buscador-activos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.buscador-activos li button {
+  display: flex;
+  gap: var(--espacio-xs);
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 var(--espacio-s) 0 0.75rem;
+  font-size: var(--letra-chica);
+  color: var(--acento);
+  background: var(--acento-suave);
+  border-color: var(--acento);
+  border-radius: 1rem;
+}
+
+.buscador-activos .icono {
+  width: 1rem;
+  height: 1rem;
+}
+
+.buscador .buscador-limpiar {
+  min-height: 2rem;
+  padding: 0;
+  color: var(--acento);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+}
+
+/* Facetas */
+.buscador fieldset {
+  min-width: 0;
+  margin: var(--espacio) 0 0;
+  padding: var(--espacio) 0 0;
+  border: 0;
+  border-top: 1px solid var(--borde);
+}
+
+.buscador legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--espacio-xs);
+  padding: 0;
+  font-weight: 700;
+}
+
+.buscador fieldset label {
+  display: grid;
+  clear: both;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 2.125rem;
+  margin-inline: calc(-1 * var(--espacio-s));
+  padding-inline: var(--espacio-s);
+  border-radius: var(--radio-control);
+  cursor: pointer;
+}
+
+.buscador fieldset label:hover {
+  background: var(--acento-suave);
+}
+
+.buscador fieldset label:has(:checked) {
+  font-weight: 700;
+}
+
+.buscador fieldset label:has(:disabled) {
+  color: var(--texto-suave);
+  background: none;
+  cursor: default;
+}
+
+.buscador [type='checkbox'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--acento);
+}
+
+.buscador-conteo {
+  font-size: var(--letra-chica);
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-suave);
+}
+
+/* Celular: no caben dos columnas */
+@media (max-width: 42rem) {
+  .buscador {
+    position: static;
+    max-height: none;
+    margin-top: var(--espacio);
+  }
+}

@@ -4,7 +4,7 @@ Aplicación web para explorar 200 medios digitales de América Latina con un sto
 
 > Los datos son ficticios y se generaron para esta demostración. Los resultados no describen medios reales.
 
-**Estado:** están listas la base y las escenas Sostenibilidad y Auditoría humano vs. IA. El buscador, las fichas y las otras 4 escenas están por construir.
+**Estado:** están listos la base, el diseño visual, la vista general y las escenas Sostenibilidad y Auditoría humano vs. IA. El buscador ya filtra por nombre, país y dos facetas. Las fichas y las otras 4 escenas están por construir.
 
 Este proyecto se desarrolló con apoyo de inteligencia artificial.
 
@@ -29,12 +29,13 @@ npm run dev
 | Módulo | Carpeta | Situación |
 |---|---|---|
 | Datos | `scripts/`, `public/datos/`, `src/datos/` | Cargados y con tipos |
-| Estado de filtros y URL | `src/estado/` | Funciona con 3 facetas de ejemplo |
-| Buscador | `src/buscador/` | Falta búsqueda libre, conteos cruzados, panel y chips |
+| Estado de filtros y URL | `src/estado/` | Funciona con 3 facetas y búsqueda por nombre o país |
+| Vista general | `src/resumen/` | Listo: mapa y lista de países, que también filtran. Contornos de Natural Earth (dominio público) |
+| Buscador | `src/buscador/` | Panel, conteos cruzados y filtros activos listos; la búsqueda mira nombre y país. Faltan más facetas |
 | Fichas | `src/fichas/` | Falta la lista paginada y la ficha |
 | Escenas | `src/escenas/`, un archivo por escena | Listas Sostenibilidad y Auditoría; faltan 4 |
 | Gráficos comunes | `src/graficos/` | Barras provisionales; faltan años y cifras destacadas |
-| Diseño visual | `src/estilos.css` | Provisional |
+| Diseño visual | `src/estilos.css` | Listo |
 
 ## Usar los filtros
 
@@ -53,7 +54,7 @@ alternarFiltro('pais', 'ecuador') // agrega o quita el valor
 - El estado vive en la URL, así que cualquier vista se puede compartir: `?pais=ecuador&pais=peru&origen=nativo_digital&escena=panorama`.
 - Dentro de una faceta los valores se suman (O). Entre facetas se cruzan (Y).
 - Para agregar una faceta, añade una entrada en `src/estado/facetas.ts`.
-- `busqueda` ya se guarda en la URL como `q`, pero todavía no filtra. Eso se agrega en `src/estado/filtrar.ts`.
+- `busqueda` se guarda en la URL como `q` y filtra por nombre y país, sin importar tildes. Para que mire más campos, cambia `src/estado/filtrar.ts`.
 
 ## Piezas comunes
 
@@ -61,8 +62,10 @@ Estos nombres se mantienen para que los tres podamos trabajar a la vez. Si neces
 
 - **Datos:** los tipos están en `src/datos/tipos.ts`. `datos.catalogos` tiene las etiquetas de cada valor y `datos.variables_web`, el grupo y la etiqueta de cada variable sí/no de la web.
 - **Gráfico de barras:** `Barras`, en `src/graficos/`, recibe los conteos ya calculados. Su aspecto es provisional (#7); sus propiedades están en `src/graficos/tipos.ts`.
-- **Colores y espacios:** usa las variables de `src/estilos.css`, como `var(--acento)` o `var(--serie-1)`. Sus valores son provisionales (#3).
-- **Escenas:** `src/escenas/partes/SinMedios.tsx` es el aviso para cuando los filtros no dejan medios. `Sostenibilidad.tsx` sirve de ejemplo: el cálculo va en `calculos/`, con pruebas, y la escena solo lo muestra.
+- **Colores, letra y espacios:** usa las variables de `src/estilos.css`, como `var(--acento)`, `var(--letra-chica)` o `var(--espacio-l)`. Solo hay dos letras: `--fuente-titulos` para los títulos y `--fuente-texto` para el resto. Se cargan de Google Fonts en `index.html`; sin conexión se usan las del sistema.
+- **Color de cada apartado:** de `--apartado-1` a `--apartado-6`. Dentro de su tarjeta y de su escena, `--acento` ya vale ese color, así que `Barras` lo toma solo.
+- **Colores de gráficos:** de `--serie-1` a `--serie-4`, en ese orden, y `--sin-dato`. Se distinguen con daltonismo en cualquier combinación. Con más de cuatro categorías, usa barras de un solo color con etiqueta. Acompáñalos siempre de texto o leyenda.
+- **Escenas:** el título y el indicador de cada tarjeta están en `src/escenas/escenas.ts`, y su cálculo en `calculos/indicadores.ts`, que también da los datos de su mini gráfico. `src/escenas/partes/SinMedios.tsx` es el aviso para cuando los filtros no dejan medios. `Sostenibilidad.tsx` sirve de ejemplo: el cálculo va en `calculos/`, con pruebas, y la escena solo lo muestra.
 
 ```tsx
 const conWeb = medios.filter((m) => m.red_plataforma_web)

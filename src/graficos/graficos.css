@@ -4,55 +4,45 @@
 }
 
 .graf-figura h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
+  margin: 0 0 var(--espacio-xs);
+  font-size: var(--letra-media);
 }
 
 .graf-figura figcaption p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--letra-chica);
   color: var(--texto-suave);
 }
 
 .graf-figura .graf-barras {
   display: grid;
-  gap: 0.5rem;
-  margin: 0.75rem 0 0;
+  gap: calc(var(--espacio-s) + var(--espacio-xs));
+  margin: var(--espacio) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .graf-barras li {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr) 7rem;
-  gap: 0.75rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--espacio-xs) var(--espacio);
 }
 
 .graf-pista {
-  height: 0.9rem;
-  background: var(--fondo);
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 0.75rem;
+  background: var(--pista);
+  border-radius: var(--espacio-xs);
 }
 
 .graf-pista span {
   display: block;
   height: 100%;
   background: var(--acento);
-  border-radius: 0 4px 4px 0;
+  border-radius: inherit;
 }
 
 .graf-valor {
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 30rem) {
-  .graf-barras li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.15rem 0.75rem;
-  }
-
-  .graf-pista {
-    grid-row: 2;
-    grid-column: 1 / -1;
-  }
 }

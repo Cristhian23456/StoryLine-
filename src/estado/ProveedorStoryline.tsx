@@ -39,7 +39,7 @@ export function ProveedorStoryline({ datos, children }: { datos: DatosMedios; ch
   const search = useSyncExternalStore(suscribir, () => window.location.search)
   const valor = useMemo<Storyline>(() => {
     const estado = leerUrl(search)
-    return { ...estado, ...acciones, datos, medios: filtrarMedios(datos.medios, estado.filtros) }
+    return { ...estado, ...acciones, datos, medios: filtrarMedios(datos.medios, estado.filtros, estado.busqueda) }
   }, [search, datos])
   return <ContextoStoryline value={valor}>{children}</ContextoStoryline>
 }
