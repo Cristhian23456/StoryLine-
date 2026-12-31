@@ -6,6 +6,7 @@ Uso:  pip install openpyxl
 Los Excel de origen solo se leen. tesista_email nunca se escribe en las salidas.
 La misma entrada produce siempre la misma salida, byte a byte.
 """
+
 import argparse
 import hashlib
 import json
@@ -21,8 +22,13 @@ from openpyxl import load_workbook
 TABLAS = ("medio_dimension", "medio_ia_dimension", "medio_redes_historico")
 COLUMNA_PRIVADA = "tesista_email"
 REDES = ("facebook", "instagram", "x", "youtube")
-CAMPOS_IA = ("medio_ciudad", "medio_origen", "medio_tipo",
-             "medio_anio_fundacion_tradicional", "medio_anio_fundacion_digital")
+CAMPOS_IA = (
+    "medio_ciudad",
+    "medio_origen",
+    "medio_tipo",
+    "medio_anio_fundacion_tradicional",
+    "medio_anio_fundacion_digital",
+)
 CAMPOS_TRADICIONAL = ("medio_tipo", "medio_anio_fundacion_tradicional")
 
 # Nombres distintos de una misma ciudad que no se resuelven quitando mayúsculas y tildes.
@@ -54,13 +60,17 @@ ESTADOS_COMPARACION = {
 
 def normalizar(texto):
     """Minúsculas, sin tildes y sin espacios repetidos."""
-    sin_tildes = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
+    sin_tildes = "".join(
+        c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c)
+    )
     return " ".join(sin_tildes.lower().split())
 
 
 def leer_hoja(libro, hoja):
-    filas = [[None if isinstance(v, str) and not v.strip() else v for v in fila]
-             for fila in libro[hoja].iter_rows(values_only=True)]
+    filas = [
+        [None if isinstance(v, str) and not v.strip() else v for v in fila]
+        for fila in libro[hoja].iter_rows(values_only=True)
+    ]
     return [f for f in filas if any(v is not None for v in f)]
 
 
@@ -74,7 +84,10 @@ def leer_diccionario(libro):
     filas = leer_hoja(libro, "diccionario")
     inicio = next(i for i, f in enumerate(filas) if f[0] == "#")
     cabecera = filas[inicio]
-    return {f["Columna"]: f for f in (dict(zip(cabecera, fila)) for fila in filas[inicio + 1:])}
+    return {
+        f["Columna"]: f
+        for f in (dict(zip(cabecera, fila)) for fila in filas[inicio + 1 :])
+    }
 
 
 def leer_catalogos(diccionario):
@@ -103,7 +116,10 @@ def leer_variables_web(diccionario):
         if not opcion:
             raise SystemExit(f"El diccionario no trae la etiqueta de {columna}")
         texto = opcion[1]
-        variables[columna] = {"grupo": normalizar(grupo[1]), "etiqueta": texto[0].upper() + texto[1:]}
+        variables[columna] = {
+            "grupo": normalizar(grupo[1]),
+            "etiqueta": texto[0].upper() + texto[1:],
+        }
     return variables
 
 
@@ -121,7 +137,9 @@ def elegir_grafias(medios):
     def puntaje(item):
         texto, usos = item
         tildes = sum(ord(c) > 127 for c in texto)
-        mayusculas = 0 if texto.isupper() else sum(p[0].isupper() for p in texto.split())
+        mayusculas = (
+            0 if texto.isupper() else sum(p[0].isupper() for p in texto.split())
+        )
         return (tildes, mayusculas, usos, texto)
 
     return {clave: max(c.items(), key=puntaje)[0] for clave, c in grupos.items()}
@@ -156,15 +174,24 @@ def armar_redes(medio, consultas):
     """Una entrada por red. sin_cuenta y sin_dato quedan en null, nunca en 0."""
     redes = {}
     for red in REDES:
-        historial = sorted((c for c in consultas if c["red_social"] == red), key=lambda c: c["fecha_extraccion"])
+        historial = sorted(
+            (c for c in consultas if c["red_social"] == red),
+            key=lambda c: c["fecha_extraccion"],
+        )
         validas = [c for c in historial if c["seguidores"] is not None]
         ultima = validas[-1] if validas else None
         url = medio[f"red_{red}_url_usuario"]
         redes[red] = {
             "estado": "ok" if ultima else "sin_dato" if url else "sin_cuenta",
             "seguidores": ultima["seguidores"] if ultima else None,
-            "historial": [{"fecha": c["fecha_extraccion"].date().isoformat(),
-                           "seguidores": c["seguidores"], "fuente": c["fuente"]} for c in historial],
+            "historial": [
+                {
+                    "fecha": c["fecha_extraccion"].date().isoformat(),
+                    "seguidores": c["seguidores"],
+                    "fuente": c["fuente"],
+                }
+                for c in historial
+            ],
         }
     return redes
 
@@ -179,29 +206,63 @@ def validar(medios, ia, redes, diccionario, catalogos, campos_web):
 
     ids = [m["medio_id"] for m in medios]
     exigir(len(ids) == len(set(ids)), "medio_id repetido en medio_dimension")
-    exigir(set(medios[0]) == set(diccionario), "las columnas no coinciden con el diccionario")
+    exigir(
+        set(medios[0]) == set(diccionario),
+        "las columnas no coinciden con el diccionario",
+    )
     ids_ia = [f["medio_id"] for f in ia]
     exigir(len(ids_ia) == len(set(ids_ia)), "medio_id repetido en medio_ia_dimension")
     exigir(set(ids_ia) <= set(ids), "medio_ia_dimension tiene medios inexistentes")
-    exigir({f["medio_id"] for f in redes} <= set(ids), "medio_redes_historico tiene medios inexistentes")
+    exigir(
+        {f["medio_id"] for f in redes} <= set(ids),
+        "medio_redes_historico tiene medios inexistentes",
+    )
     claves = [(f["medio_id"], f["red_social"], f["fecha_extraccion"]) for f in redes]
     exigir(len(claves) == len(set(claves)), "consulta de red repetida")
     exigir({f["red_social"] for f in redes} <= set(REDES), "red_social desconocida")
-    exigir(all(f["seguidores"] is None or (isinstance(f["seguidores"], int) and f["seguidores"] >= 0)
-               for f in redes), "seguidores no numérico o negativo")
+    exigir(
+        all(
+            f["seguidores"] is None
+            or (isinstance(f["seguidores"], int) and f["seguidores"] >= 0)
+            for f in redes
+        ),
+        "seguidores no numérico o negativo",
+    )
 
     for m in medios:
         quien = m["medio_nombre"]
         for campo, catalogo in catalogos.items():
-            valores = (m[campo] or "").split(", ") if campo == "financiamiento_diversificacion" else [m[campo]]
-            exigir(all(v in catalogo for v in valores if v), f"{quien}: {campo} fuera de catálogo")
+            valores = (
+                (m[campo] or "").split(", ")
+                if campo == "financiamiento_diversificacion"
+                else [m[campo]]
+            )
+            exigir(
+                all(v in catalogo for v in valores if v),
+                f"{quien}: {campo} fuera de catálogo",
+            )
         for campo in campos_web:
-            exigir((m[campo] is None) == (not m["red_plataforma_web"]), f"{quien}: vacío inesperado en {campo}")
+            exigir(
+                (m[campo] is None) == (not m["red_plataforma_web"]),
+                f"{quien}: vacío inesperado en {campo}",
+            )
         for campo in CAMPOS_TRADICIONAL:
-            exigir((m[campo] is None) == (m["medio_origen"] == "nativo_digital"), f"{quien}: vacío inesperado en {campo}")
-        exigir((m["medio_tema_especializado"] is None) == (m["medio_tema"] == "general"), f"{quien}: tema incoherente")
-        fundacion, digital = m["medio_anio_fundacion_tradicional"], m["medio_anio_fundacion_digital"]
-        exigir(fundacion is None or 1600 <= fundacion <= digital, f"{quien}: años de fundación incoherentes")
+            exigir(
+                (m[campo] is None) == (m["medio_origen"] == "nativo_digital"),
+                f"{quien}: vacío inesperado en {campo}",
+            )
+        exigir(
+            (m["medio_tema_especializado"] is None) == (m["medio_tema"] == "general"),
+            f"{quien}: tema incoherente",
+        )
+        fundacion, digital = (
+            m["medio_anio_fundacion_tradicional"],
+            m["medio_anio_fundacion_digital"],
+        )
+        exigir(
+            fundacion is None or 1600 <= fundacion <= digital,
+            f"{quien}: años de fundación incoherentes",
+        )
     if errores:
         raise SystemExit("Datos inválidos:\n- " + "\n- ".join(errores))
 
@@ -213,11 +274,18 @@ def serializar(valor):
 
 
 def construir(origen):
-    libros = {t: load_workbook(origen / f"{t}.xlsx", read_only=True, data_only=True) for t in TABLAS}
+    libros = {
+        t: load_workbook(origen / f"{t}.xlsx", read_only=True, data_only=True)
+        for t in TABLAS
+    }
     medios, ia, redes = (leer_datos(libros[t]) for t in TABLAS)
     diccionario = leer_diccionario(libros["medio_dimension"])
     catalogos = leer_catalogos(diccionario)
-    campos_web = [c for c, d in diccionario.items() if re.match(r"(0[7-9]|1[0-3]) Web", d["Grupo"])]
+    campos_web = [
+        c
+        for c, d in diccionario.items()
+        if re.match(r"(0[7-9]|1[0-3]) Web", d["Grupo"])
+    ]
     validar(medios, ia, redes, diccionario, catalogos, campos_web)
 
     ia_por_medio = {f["medio_id"]: f for f in ia}
@@ -229,30 +297,54 @@ def construir(origen):
     salida = []
     for m in medios:
         del m[COLUMNA_PRIVADA]
-        m["medio_ciudad_canonica"] = ciudad_canonica(m["medio_pais"], m["medio_ciudad"], grafias)
+        m["medio_ciudad_canonica"] = ciudad_canonica(
+            m["medio_pais"], m["medio_ciudad"], grafias
+        )
         diversificacion = m["financiamiento_diversificacion"]
-        m["financiamiento_diversificacion"] = diversificacion.split(", ") if diversificacion else None
+        m["financiamiento_diversificacion"] = (
+            diversificacion.split(", ") if diversificacion else None
+        )
         fila_ia = ia_por_medio.get(m["medio_id"])
         m["redes"] = armar_redes(m, redes_por_medio[m["medio_id"]])
-        m["ia"] = {k: v for k, v in fila_ia.items() if k != "medio_id"} if fila_ia else None
+        m["ia"] = (
+            {k: v for k, v in fila_ia.items() if k != "medio_id"} if fila_ia else None
+        )
         m["comparacion_ia"] = {c: comparar(m, fila_ia, c) for c in CAMPOS_IA}
         salida.append(m)
 
     meta = {
-        "fuentes": {t: {"filas": n, "sha256": hashlib.sha256((origen / f"{t}.xlsx").read_bytes()).hexdigest()}
-                    for t, n in zip(TABLAS, (len(medios), len(ia), len(redes)))},
+        "fuentes": {
+            t: {
+                "filas": n,
+                "sha256": hashlib.sha256(
+                    (origen / f"{t}.xlsx").read_bytes()
+                ).hexdigest(),
+            }
+            for t, n in zip(TABLAS, (len(medios), len(ia), len(redes)))
+        },
         "vacios_estructurales": {
             "red_plataforma_web = false": campos_web,
             "medio_origen = nativo_digital": list(CAMPOS_TRADICIONAL),
             "medio_tema = general": ["medio_tema_especializado"],
         },
-        "estados_red": {"ok": "Hay número de seguidores", "sin_dato": "Hay cuenta, pero la consulta no dio número",
-                        "sin_cuenta": "El medio no registró cuenta en esa red"},
+        "estados_red": {
+            "ok": "Hay número de seguidores",
+            "sin_dato": "Hay cuenta, pero la consulta no dio número",
+            "sin_cuenta": "El medio no registró cuenta en esa red",
+        },
         "estados_comparacion_ia": ESTADOS_COMPARACION,
-        "zonas_horarias": {"respuesta_marca_temporal": "America/Guayaquil",
-                           "medio_fecha_actualizacion": "UTC", "ia.fecha_consulta": "UTC"},
+        "zonas_horarias": {
+            "respuesta_marca_temporal": "America/Guayaquil",
+            "medio_fecha_actualizacion": "UTC",
+            "ia.fecha_consulta": "UTC",
+        },
     }
-    return {"meta": meta, "catalogos": catalogos, "variables_web": leer_variables_web(diccionario), "medios": salida}
+    return {
+        "meta": meta,
+        "catalogos": catalogos,
+        "variables_web": leer_variables_web(diccionario),
+        "medios": salida,
+    }
 
 
 def pct(parte, total):
@@ -270,30 +362,54 @@ def informe(datos):
     grafias = len({m["medio_ciudad"] for m in medios})
     canonicas = len({(m["medio_pais"], m["medio_ciudad_canonica"]) for m in medios})
     sin_ia = [m["medio_nombre"] for m in medios if m["ia"] is None]
-    contradictorios = [m["medio_nombre"] for m in medios
-                       if "ninguno" in (m["financiamiento_diversificacion"] or []) and len(m["financiamiento_diversificacion"]) > 1]
-    invalidos = [(m["medio_nombre"], c, r["valor_crudo"]) for m in medios
-                 for c, r in m["comparacion_ia"].items() if r["estado"] == "ia_valor_invalido"]
+    contradictorios = [
+        m["medio_nombre"]
+        for m in medios
+        if "ninguno" in (m["financiamiento_diversificacion"] or [])
+        and len(m["financiamiento_diversificacion"]) > 1
+    ]
+    invalidos = [
+        (m["medio_nombre"], c, r["valor_crudo"])
+        for m in medios
+        for c, r in m["comparacion_ia"].items()
+        if r["estado"] == "ia_valor_invalido"
+    ]
     consultas = [len(r["historial"]) for m in medios for r in m["redes"].values()]
-    fechas = [h["fecha"] for m in medios for r in m["redes"].values() for h in r["historial"]]
+    fechas = [
+        h["fecha"] for m in medios for r in m["redes"].values() for h in r["historial"]
+    ]
 
     filas_red = []
     for red in REDES:
         estados = Counter(m["redes"][red]["estado"] for m in medios)
-        v = [m["redes"][red]["seguidores"] for m in medios if m["redes"][red]["seguidores"] is not None]
-        filas_red.append(f"| {red} | {estados['ok']} | {estados['sin_dato']} | {estados['sin_cuenta']} "
-                         f"| {miles(median(v))} | {miles(mean(v))} |")
+        v = [
+            m["redes"][red]["seguidores"]
+            for m in medios
+            if m["redes"][red]["seguidores"] is not None
+        ]
+        filas_red.append(
+            f"| {red} | {estados['ok']} | {estados['sin_dato']} | {estados['sin_cuenta']} "
+            f"| {miles(median(v))} | {miles(mean(v))} |"
+        )
     filas_ia = []
     for campo in CAMPOS_IA:
         e = Counter(m["comparacion_ia"][campo]["estado"] for m in medios)
         bien = e["coincide"] + e["coincide_alias"]
-        filas_ia.append(f"| {campo} | {bien} | {e['difiere']} | {pct(bien, bien + e['difiere'])} | {e['ia_no_sabe']} "
-                        f"| {e['ia_valor_invalido']} | {e['ia_valor_donde_no_aplica']} | {e['no_aplica']} | {e['sin_consulta']} |")
+        filas_ia.append(
+            f"| {campo} | {bien} | {e['difiere']} | {pct(bien, bien + e['difiere'])} | {e['ia_no_sabe']} "
+            f"| {e['ia_valor_invalido']} | {e['ia_valor_donde_no_aplica']} | {e['no_aplica']} | {e['sin_consulta']} |"
+        )
     ciudad = Counter(m["comparacion_ia"]["medio_ciudad"]["estado"] for m in medios)
-    estricto = pct(ciudad["coincide"], ciudad["coincide"] + ciudad["coincide_alias"] + ciudad["difiere"])
+    estricto = pct(
+        ciudad["coincide"],
+        ciudad["coincide"] + ciudad["coincide_alias"] + ciudad["difiere"],
+    )
     nl = "\n"
-    una_medicion = ("Cada cuenta tiene una sola medición, así que no se puede mostrar crecimiento de seguidores en el tiempo."
-                    if max(consultas) == 1 else f"Hay hasta {max(consultas)} mediciones por cuenta.")
+    una_medicion = (
+        "Cada cuenta tiene una sola medición, así que no se puede mostrar crecimiento de seguidores en el tiempo."
+        if max(consultas) == 1
+        else f"Hay hasta {max(consultas)} mediciones por cuenta."
+    )
     return f"""# Calidad de los datos de medios
 
 Generado por `preparar_datos.py`. No editar a mano.
@@ -338,16 +454,24 @@ En ciudad, {ciudad["coincide_alias"]} coincidencias dependen de los alias (por e
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--origen", type=Path, required=True, help="carpeta con los tres .xlsx")
-    parser.add_argument("--salida", type=Path, default=Path("."), help="carpeta de destino")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--origen", type=Path, required=True, help="carpeta con los tres .xlsx"
+    )
+    parser.add_argument(
+        "--salida", type=Path, default=Path("."), help="carpeta de destino"
+    )
     args = parser.parse_args()
     datos = construir(args.origen)
     args.salida.mkdir(parents=True, exist_ok=True)
     texto = json.dumps(datos, ensure_ascii=False, indent=1, default=serializar)
     (args.salida / "datos_medios.json").write_text(texto + "\n", encoding="utf-8")
     (args.salida / "calidad_datos.md").write_text(informe(datos), encoding="utf-8")
-    print(f"{len(datos['medios'])} medios escritos en {args.salida / 'datos_medios.json'}")
+    print(
+        f"{len(datos['medios'])} medios escritos en {args.salida / 'datos_medios.json'}"
+    )
 
 
 if __name__ == "__main__":

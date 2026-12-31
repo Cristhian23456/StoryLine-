@@ -1,0 +1,260 @@
+/* Portada. Colores, letra y espacios salen de src/estilos.css. */
+.resumen {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-l) var(--espacio-xl);
+  padding-block: var(--espacio) var(--espacio-xl);
+  color: var(--portada-texto);
+  /* La franja llega a los bordes de la ventana, pero no pasa de esta sección. */
+  clip-path: inset(-1px -100vw 0);
+}
+
+.resumen::before {
+  position: absolute;
+  inset: -1px -100vw 0;
+  z-index: -1;
+  content: '';
+  background: var(--portada-fondo);
+}
+
+/* Por encima de la retícula del mapa. */
+.resumen-texto,
+.paises {
+  position: relative;
+  z-index: 1;
+}
+
+.resumen :focus-visible {
+  outline-color: var(--mapa-4);
+}
+
+.resumen h2 {
+  font-size: var(--letra-portada);
+  line-height: 1.05;
+}
+
+.resumen h3 {
+  margin: 0;
+  font-size: var(--letra-media);
+}
+
+.resumen .resumen-entrada {
+  max-width: 46ch;
+  margin: 0;
+  font-size: var(--letra-media);
+}
+
+.paises p,
+.resumen .resumen-nota,
+.leyenda {
+  font-size: var(--letra-chica);
+  color: var(--portada-texto-suave);
+}
+
+.resumen .resumen-nota {
+  margin: var(--espacio) 0 0;
+}
+
+/* Lista de países */
+.paises ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paises button {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 2fr) minmax(0, 3fr) 2ch;
+  gap: var(--espacio-s);
+  align-items: center;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: var(--espacio-xs) var(--espacio-s);
+  text-align: left;
+  color: inherit;
+  background: none;
+  border-color: transparent;
+}
+
+.paises button strong {
+  text-align: right;
+}
+
+.paises button:hover,
+.paises .activo {
+  background: var(--mapa-0);
+}
+
+.paises [aria-pressed='true'] {
+  border-color: var(--mapa-4);
+}
+
+.barra span {
+  display: block;
+  height: 0.75rem;
+  border-radius: 3px;
+  transition: width 0.25s ease-out;
+}
+
+.paises summary {
+  padding: var(--espacio-s);
+  cursor: pointer;
+}
+
+/* Mapa */
+.mapa svg {
+  display: block;
+  width: 100%;
+  max-height: 41rem;
+  overflow: visible;
+}
+
+.reticula {
+  pointer-events: none;
+  stroke: var(--portada-linea);
+  stroke-width: 1;
+}
+
+/* País señalado, elegido o principal, en el hueco del Pacífico */
+.descrito {
+  font-size: 17px;
+  pointer-events: none;
+  fill: var(--portada-texto-suave);
+}
+
+.descrito-pais {
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--portada-texto);
+}
+
+.mapa path {
+  stroke: var(--portada-fondo);
+  stroke-width: 1.2;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.mapa .vecinos {
+  fill: var(--mapa-0);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.mapa .activo {
+  stroke: var(--portada-texto);
+  stroke-width: 2.5;
+}
+
+.mapa .apagado {
+  opacity: 0.35;
+}
+
+.rotulo {
+  font-size: 17px;
+  text-anchor: middle;
+  pointer-events: none;
+  fill: var(--portada-texto);
+}
+
+.rotulo .numero {
+  font-weight: 700;
+}
+
+.sobre-2,
+.sobre-3,
+.sobre-4 {
+  fill: var(--portada-fondo);
+}
+
+.al-oeste {
+  text-anchor: end;
+}
+
+.al-este {
+  text-anchor: start;
+}
+
+/* Con borde oscuro, la línea se ve también sobre los países claros. */
+.rotulo line {
+  stroke: var(--portada-texto);
+}
+
+.rotulo circle {
+  stroke: var(--portada-fondo);
+}
+
+.tono-0 {
+  fill: var(--mapa-0);
+  background: var(--mapa-0);
+}
+
+.tono-1 {
+  fill: var(--mapa-1);
+  background: var(--mapa-1);
+}
+
+.tono-2 {
+  fill: var(--mapa-2);
+  background: var(--mapa-2);
+}
+
+.tono-3 {
+  fill: var(--mapa-3);
+  background: var(--mapa-3);
+}
+
+.tono-4 {
+  fill: var(--mapa-4);
+  background: var(--mapa-4);
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs) var(--espacio);
+  justify-content: center;
+  margin: var(--espacio-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leyenda li {
+  display: flex;
+  gap: var(--espacio-s);
+  align-items: center;
+}
+
+.muestra {
+  width: 1.25rem;
+  height: 0.75rem;
+  border-radius: var(--espacio-xs);
+}
+
+/* Se mide el espacio junto al buscador, no la pantalla. */
+@container contenido (min-width: 44rem) {
+  .resumen {
+    grid-template: 'texto mapa' auto 'paises mapa' 1fr / minmax(0, 9fr) minmax(0, 11fr);
+    /* Aquí el mapa sube hasta la cabecera. */
+    clip-path: inset(-20rem -100vw 0);
+  }
+
+  /* El mapa empieza a la altura del título de la página. */
+  .resumen .mapa {
+    grid-area: mapa;
+    margin-top: -6.5rem;
+  }
+
+  .paises {
+    grid-area: paises;
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa path,
+  .barra span {
+    transition: none;
+  }
+}

@@ -9,21 +9,29 @@
   color-scheme: light;
 
   /* Superficies y texto */
-  --fondo: #f3f5f8;
+  --fondo: #eef3f9;
   --superficie: #ffffff;
-  --texto: #16202c;
-  --texto-suave: #51606f;
-  --borde: #d5dce4;
+  --texto: #10203a;
+  --texto-suave: #4c5d76;
+  --borde: #d3deea;
   /* Contorno de botones y campos: más oscuro que --borde para que se note que son controles. */
-  --borde-control: #7b8797;
-  --acento: #1a4f8b;
-  --acento-suave: #e6eef7;
+  --borde-control: #6f819b;
+  --acento: #1261bd;
+  --acento-suave: #e7f0fb;
   --sobre-acento: #ffffff;
-  --cabecera-fondo: #14253a;
-  --cabecera-texto: #ffffff;
-  --cabecera-texto-suave: #c3cfdd;
   --aviso-fondo: #fdefc3;
   --aviso-texto: #553d00;
+
+  /*
+   * Un color por apartado: tiñe su tarjeta, su escena y sus barras. Es para orientarse, no para
+   * distinguir datos; para eso están las series. Con texto blanco encima llegan a 4,5:1.
+   */
+  --apartado-1: #1261bd;
+  --apartado-2: #0b7a5e;
+  --apartado-3: #6a3fc4;
+  --apartado-4: #a65300;
+  --apartado-5: #0b7285;
+  --apartado-6: #b02363;
 
   /*
    * Gráficos. Las cuatro series y --sin-dato se distinguen entre sí con protanopia, deuteranopia y
@@ -35,28 +43,49 @@
   --serie-3: #4a3aa7;
   --serie-4: #a31545;
   --sin-dato: #8a94a3;
+  /* Fondo de las barras: lo que falta para el 100 %. */
+  --pista: #dde6f0;
+  /* Cabecera, portada y mapa: sobre fondo oscuro, más claro significa más medios; --mapa-4 destaca el máximo. */
+  --portada-fondo: #08284f;
+  --portada-texto: #ffffff;
+  --portada-texto-suave: #c0d6ef;
+  --portada-linea: #14396a;
+  --mapa-0: #17427a;
+  --mapa-1: #3576c4;
+  --mapa-2: #76b1ea;
+  --mapa-3: #d0e7fb;
+  --mapa-4: #ffc02e;
 
-  /* Tipografía: fuentes del sistema, sin descargas */
-  --fuente-texto: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --fuente-titulos: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --letra-chica: 0.875rem;
-  --letra-base: 1rem;
-  --letra-grande: 1.375rem;
-  --letra-titulo: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+  /*
+   * Tipografía: solo dos letras, una para títulos y otra para todo lo demás. Se cargan en index.html;
+   * sin conexión se usan las del sistema.
+   */
+  --fuente-texto: 'PT Sans', 'Segoe UI', system-ui, sans-serif;
+  --fuente-titulos: Alegreya, 'Palatino Linotype', Palatino, Georgia, serif;
+  --letra-chica: 0.9375rem;
+  --letra-base: 1.0625rem;
+  --letra-media: 1.125rem;
+  --letra-grande: 1.3125rem;
+  --letra-subtitulo: 1.75rem;
+  --letra-titulo: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  --letra-portada: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem);
+  --letra-cifra: 2.5rem;
 
   /* Espacios y formas */
   --espacio-xs: 0.25rem;
   --espacio-s: 0.5rem;
   --espacio: 1rem;
   --espacio-l: 1.5rem;
-  --radio: 8px;
-  --radio-control: 6px;
-  --ancho-maximo: 84rem;
+  --espacio-xl: 2.5rem;
+  --radio: 14px;
+  --radio-control: 8px;
+  --ancho-maximo: 90rem;
   --alto-aviso: 2.25rem;
 
   font-family: var(--fuente-texto);
   font-size: var(--letra-base);
-  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  line-height: 1.45;
   color: var(--texto);
   background: var(--fondo);
   /* El aviso queda fijo arriba: que no tape lo que recibe el foco. */
@@ -69,6 +98,15 @@
 
 body {
   margin: 0;
+}
+
+/* La franja de la portada se sale de su columna para llegar a los bordes: que no ensanche la página. */
+#root {
+  overflow-x: clip;
+}
+
+input {
+  font: inherit;
 }
 
 h1,
@@ -84,12 +122,18 @@ h2 {
   text-wrap: balance;
 }
 
+/* Sin esto el navegador les pone una tercera letra, de ancho fijo. */
+code,
+pre {
+  font-family: inherit;
+}
+
 h1 {
   font-size: var(--letra-titulo);
 }
 
 h2 {
-  font-size: var(--letra-grande);
+  font-size: var(--letra-subtitulo);
 }
 
 button {
@@ -108,7 +152,8 @@ button:hover {
   border-color: var(--acento);
 }
 
-button[aria-current] {
+button[aria-current],
+button[aria-current]:hover {
   color: var(--sobre-acento);
   background: var(--acento);
   border-color: var(--acento);
@@ -136,15 +181,46 @@ button[aria-current] {
   background: var(--aviso-fondo);
 }
 
-.cabecera {
+/* Cabecera y portada forman una sola franja oscura; el mapa ocupa las dos. */
+.cabecera,
+.pie {
   padding: var(--espacio-l) max(var(--espacio-l), (100% - var(--ancho-maximo)) / 2 + var(--espacio-l));
-  color: var(--cabecera-texto);
-  background: var(--cabecera-fondo);
+  color: var(--portada-texto);
+  background: var(--portada-fondo);
 }
 
-.cabecera p {
+/* Por encima de la retícula del mapa. */
+.cabecera > * {
+  position: relative;
+  z-index: 2;
+  max-width: 34rem;
+  text-wrap: balance;
+}
+
+.cabecera h1 {
+  margin-bottom: var(--espacio-xs);
+}
+
+.cabecera p,
+.pie {
   margin: 0;
-  color: var(--cabecera-texto-suave);
+  color: var(--portada-texto-suave);
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs) var(--espacio-l);
+  justify-content: space-between;
+  font-size: var(--letra-chica);
+}
+
+.pie p {
+  margin: 0;
+}
+
+.pie strong {
+  color: var(--portada-texto);
 }
 
 /* Mensajes de carga y de error */
@@ -155,62 +231,243 @@ button[aria-current] {
 .distribucion {
   display: grid;
   grid-template-columns: 18rem minmax(0, 1fr);
-  gap: var(--espacio-l);
+  gap: var(--espacio-xl);
   align-items: start;
   max-width: var(--ancho-maximo);
   margin: 0 auto;
-  padding: var(--espacio-l);
+  padding: 0 var(--espacio-l) var(--espacio-xl);
 }
 
 .contenido {
+  container: contenido / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--espacio-l);
+  gap: var(--espacio-xl);
 }
 
-.buscador,
 .storyline,
 .fichas {
-  padding: var(--espacio-l);
+  overflow: clip;
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
 }
 
-/* El buscador acompaña a la escena y a las fichas mientras se desplazan */
-.buscador {
-  position: sticky;
-  top: calc(var(--alto-aviso) + var(--espacio));
-  max-height: calc(100vh - var(--alto-aviso) - 2 * var(--espacio));
-  overflow-y: auto;
+.fichas,
+.storyline-cuerpo {
+  padding: var(--espacio-l);
 }
 
-.buscador button {
-  margin-bottom: var(--espacio);
+/* Lo que está dentro usa como acento el color de su apartado. */
+.con-color {
+  --acento: var(--color);
+  --acento-suave: color-mix(in srgb, var(--color) 9%, white);
 }
 
-.storyline ol {
+/* Apartados: cada tarjeta adelanta el indicador de su escena y la abre */
+.apartados ol {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--espacio-s);
-  margin: 0 0 var(--espacio-l);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.storyline ol button {
+.apartados button {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
-  padding: var(--espacio-s);
-  font-size: var(--letra-chica);
-  line-height: 1.3;
+  padding: 1.25rem;
   text-align: left;
+  border-color: var(--borde);
+  border-radius: var(--radio);
 }
 
-.paso {
+.apartados h2 {
+  margin-bottom: var(--espacio);
+}
+
+.apartados strong {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+}
+
+.apartados .icono {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.375rem;
+  background: var(--acento-suave);
+  border-radius: var(--radio-control);
+}
+
+.apartados [aria-current] .icono {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.icono {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[aria-current] .icono {
+  stroke: currentColor;
+}
+
+.cifra {
+  margin-top: var(--espacio);
+  font-family: var(--fuente-titulos);
+  font-size: var(--letra-cifra);
   font-weight: 700;
+  line-height: 1.1;
+  color: var(--acento);
+}
+
+.detalle {
+  color: var(--texto-suave);
+}
+
+[aria-current] :is(.cifra, .detalle) {
+  color: inherit;
+}
+
+/* Mini gráficos de las tarjetas, siempre al pie para que queden alineados */
+.mini {
+  display: grid;
+  align-content: end;
+  gap: var(--espacio-xs);
+  min-height: 4.25rem;
+  margin-top: auto;
+  padding-top: var(--espacio);
+  font-size: var(--letra-chica);
+  color: var(--texto-suave);
+  --mini-parte: var(--acento);
+  --mini-resto: color-mix(in srgb, var(--color) 24%, white);
+}
+
+[aria-current] .mini {
+  color: inherit;
+  --mini-parte: #ffffff;
+  --mini-resto: rgb(255 255 255 / 0.32);
+}
+
+.mini-pista {
+  display: block;
+  height: 0.75rem;
+  overflow: hidden;
+  background: var(--mini-resto);
+  border-radius: 3px;
+}
+
+.mini-pista span {
+  display: block;
+  height: 100%;
+  background: var(--mini-parte);
+}
+
+.mini-pasos {
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.mini-fila {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  line-height: 1.2;
+}
+
+.mini-fila .mini-pista {
+  background: none;
+}
+
+/* Que un valor muy pequeño se vea como barra y no como nada. */
+.mini-fila .mini-pista span {
+  min-width: 2px;
+}
+
+.mini-columnas {
+  display: flex;
+  gap: 2px;
+  height: 2.5rem;
+}
+
+.mini-columnas > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mini-anio-parte {
+  background: var(--mini-parte);
+}
+
+.mini-anio-resto {
+  background: var(--mini-resto);
+}
+
+.mini-extremos {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.1;
+}
+
+/* Escena: la franja de color la une con su tarjeta */
+.storyline-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs) 0.75rem;
+  align-items: center;
+  padding: var(--espacio) var(--espacio-l);
+  color: var(--sobre-acento);
+  background: var(--acento);
+}
+
+.storyline-titulo h2 {
+  margin: 0;
+}
+
+.storyline-titulo .icono {
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke: currentColor;
+}
+
+.storyline-titulo :focus-visible {
+  outline-color: currentColor;
+}
+
+.avance {
+  margin: 0 0 0 auto;
+}
+
+/* Botones para leer las escenas en orden */
+.pasar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-l);
+}
+
+.siguiente {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--sobre-acento);
+  background: var(--acento);
+  border-color: var(--acento);
+}
+
+.siguiente:hover {
+  color: var(--acento);
 }
 
 .pendiente {
@@ -225,38 +482,51 @@ button[aria-current] {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 80rem) {
-  .storyline ol {
+/* Las tarjetas se acomodan al espacio junto al buscador, no a la pantalla */
+@container contenido (min-width: 26rem) {
+  .apartados ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container contenido (min-width: 48rem) {
+  .apartados ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 64rem) {
+  .distribucion {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--espacio-l);
+    padding-inline: var(--espacio);
+  }
+
+  .cabecera,
+  .pie {
+    padding-inline: var(--espacio);
+  }
+
+  .buscador,
+  .storyline-cuerpo,
+  .fichas {
+    padding: var(--espacio);
+  }
+}
+
+/* Celular: no caben dos columnas */
+@media (max-width: 42rem) {
   .distribucion {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .buscador {
-    position: static;
-    max-height: none;
+  .contenido {
+    gap: var(--espacio-l);
   }
 }
 
-@media (max-width: 36rem) {
-  .cabecera,
-  .distribucion,
-  .buscador,
-  .storyline,
-  .fichas {
-    padding: var(--espacio);
-  }
-
-  .distribucion,
-  .contenido {
-    gap: var(--espacio);
-  }
-
-  .storyline ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
   }
 }
