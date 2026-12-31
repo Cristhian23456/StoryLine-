@@ -16,7 +16,7 @@ export function Storyline() {
                 aria-current={id === actual.id ? 'step' : undefined}
                 onClick={() => cambiarEscena(id)}
               >
-                {i + 1}. {titulo}
+                <span className="paso">{i + 1}</span> {titulo}
               </button>
             </li>
           ))}

@@ -22,9 +22,14 @@ export function App() {
 
   return (
     <>
+      <p className="aviso-datos" role="note">
+        <span>
+          <strong>Datos ficticios:</strong> no describen medios reales.
+        </span>
+      </p>
       <header className="cabecera">
         <h1>StoryLine: medios digitales</h1>
-        <p>Datos ficticios, generados para esta demostración.</p>
+        <p>Seis escenas y un buscador para explorar medios digitales de América Latina.</p>
       </header>
       {datos ? (
         <ProveedorStoryline datos={datos}>

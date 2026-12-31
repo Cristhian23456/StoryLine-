@@ -1,25 +1,66 @@
 /*
- * Estilos provisionales. Los valores de estas variables se pueden cambiar en cualquier momento (#3);
- * los nombres no, porque los usan todos los módulos. Usa siempre la variable, no el color.
+ * Diseño común de la app. Usa siempre la variable, no el color ni la medida.
+ * Los valores se pueden ajustar aquí; los nombres no, porque los usan todos los módulos.
+ *
+ * Contraste: todo texto llega a 4,5:1 sobre --fondo y sobre --superficie. Bordes de controles y
+ * colores de gráficos llegan a 3:1 sobre --superficie. Si cambias un valor, vuelve a comprobarlo.
  */
 :root {
-  --fondo: #f6f7f9;
+  color-scheme: light;
+
+  /* Superficies y texto */
+  --fondo: #f3f5f8;
   --superficie: #ffffff;
-  --texto: #1c2430;
-  --texto-suave: #566070;
-  --borde: #d5dae1;
-  --acento: #1d5fa8;
+  --texto: #16202c;
+  --texto-suave: #51606f;
+  --borde: #d5dce4;
+  /* Contorno de botones y campos: más oscuro que --borde para que se note que son controles. */
+  --borde-control: #7b8797;
+  --acento: #1a4f8b;
+  --acento-suave: #e6eef7;
   --sobre-acento: #ffffff;
-  /* Gráficos */
+  --cabecera-fondo: #14253a;
+  --cabecera-texto: #ffffff;
+  --cabecera-texto-suave: #c3cfdd;
+  --aviso-fondo: #fdefc3;
+  --aviso-texto: #553d00;
+
+  /*
+   * Gráficos. Las cuatro series y --sin-dato se distinguen entre sí con protanopia, deuteranopia y
+   * tritanopia, en cualquier combinación. Asígnalas en orden y no agregues una quinta: con más
+   * categorías, usa barras de un solo color con etiqueta o agrupa en "Otros".
+   */
   --serie-1: #2a78d6;
   --serie-2: #eb6834;
   --serie-3: #4a3aa7;
-  --sin-dato: #c3c9d2;
+  --serie-4: #a31545;
+  --sin-dato: #8a94a3;
+
+  /* Tipografía: fuentes del sistema, sin descargas */
+  --fuente-texto: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-titulos: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --letra-chica: 0.875rem;
+  --letra-base: 1rem;
+  --letra-grande: 1.375rem;
+  --letra-titulo: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+
+  /* Espacios y formas */
+  --espacio-xs: 0.25rem;
+  --espacio-s: 0.5rem;
   --espacio: 1rem;
-  font-family: system-ui, sans-serif;
+  --espacio-l: 1.5rem;
+  --radio: 8px;
+  --radio-control: 6px;
+  --ancho-maximo: 84rem;
+  --alto-aviso: 2.25rem;
+
+  font-family: var(--fuente-texto);
+  font-size: var(--letra-base);
   line-height: 1.5;
   color: var(--texto);
   background: var(--fondo);
+  /* El aviso queda fijo arriba: que no tape lo que recibe el foco. */
+  scroll-padding-top: calc(var(--alto-aviso) + var(--espacio));
 }
 
 * {
@@ -33,25 +74,38 @@ body {
 h1,
 h2,
 p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--espacio-s);
+}
+
+h1,
+h2 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: var(--letra-titulo);
 }
 
 h2 {
-  font-size: 1.2rem;
+  font-size: var(--letra-grande);
 }
 
 button {
+  min-height: 2.5rem;
+  padding: var(--espacio-s) var(--espacio);
   font: inherit;
-  padding: 0.35rem 0.75rem;
   color: var(--texto);
   background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 6px;
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio-control);
   cursor: pointer;
+}
+
+button:hover {
+  background: var(--acento-suave);
+  border-color: var(--acento);
 }
 
 button[aria-current] {
@@ -65,43 +119,70 @@ button[aria-current] {
   outline-offset: 2px;
 }
 
+/* Aviso de datos ficticios: siempre a la vista, también al desplazarse */
+.aviso-datos {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alto-aviso);
+  margin: 0;
+  padding: var(--espacio-xs) var(--espacio);
+  font-size: var(--letra-chica);
+  text-align: center;
+  color: var(--aviso-texto);
+  background: var(--aviso-fondo);
+}
+
 .cabecera {
-  padding: var(--espacio) calc(var(--espacio) * 1.5);
-  background: var(--superficie);
-  border-bottom: 1px solid var(--borde);
+  padding: var(--espacio-l) max(var(--espacio-l), (100% - var(--ancho-maximo)) / 2 + var(--espacio-l));
+  color: var(--cabecera-texto);
+  background: var(--cabecera-fondo);
 }
 
 .cabecera p {
   margin: 0;
-  color: var(--texto-suave);
+  color: var(--cabecera-texto-suave);
 }
 
+/* Mensajes de carga y de error */
 .aviso {
-  padding: calc(var(--espacio) * 1.5);
+  padding: var(--espacio-l);
 }
 
 .distribucion {
   display: grid;
   grid-template-columns: 18rem minmax(0, 1fr);
-  gap: var(--espacio);
+  gap: var(--espacio-l);
   align-items: start;
-  max-width: 80rem;
+  max-width: var(--ancho-maximo);
   margin: 0 auto;
-  padding: calc(var(--espacio) * 1.5);
+  padding: var(--espacio-l);
 }
 
 .contenido {
   display: grid;
-  gap: var(--espacio);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-l);
 }
 
 .buscador,
 .storyline,
 .fichas {
-  padding: var(--espacio);
+  padding: var(--espacio-l);
   background: var(--superficie);
   border: 1px solid var(--borde);
-  border-radius: 8px;
+  border-radius: var(--radio);
+}
+
+/* El buscador acompaña a la escena y a las fichas mientras se desplazan */
+.buscador {
+  position: sticky;
+  top: calc(var(--alto-aviso) + var(--espacio));
+  max-height: calc(100vh - var(--alto-aviso) - 2 * var(--espacio));
+  overflow-y: auto;
 }
 
 .buscador button {
@@ -109,29 +190,73 @@ button[aria-current] {
 }
 
 .storyline ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 var(--espacio);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--espacio-s);
+  margin: 0 0 var(--espacio-l);
   padding: 0;
   list-style: none;
+}
+
+.storyline ol button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: var(--espacio-s);
+  font-size: var(--letra-chica);
+  line-height: 1.3;
+  text-align: left;
+}
+
+.paso {
+  font-weight: 700;
 }
 
 .pendiente {
   padding: var(--espacio);
   color: var(--texto-suave);
-  border: 1px dashed var(--borde);
-  border-radius: 6px;
+  border: 1px dashed var(--borde-control);
+  border-radius: var(--radio-control);
 }
 
 .pendiente code {
-  font-size: 0.85rem;
+  font-size: var(--letra-chica);
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 80rem) {
+  .storyline ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 60rem) {
   .distribucion {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .buscador {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 36rem) {
+  .cabecera,
+  .distribucion,
+  .buscador,
+  .storyline,
+  .fichas {
     padding: var(--espacio);
+  }
+
+  .distribucion,
+  .contenido {
+    gap: var(--espacio);
+  }
+
+  .storyline ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
